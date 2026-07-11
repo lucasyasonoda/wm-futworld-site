@@ -26,11 +26,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background:
-    linear-gradient(90deg, rgba(32, 177, 90, 0.08) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(233, 59, 53, 0.05), transparent 340px),
-    var(--paper);
-  background-size: 72px 72px, 100% 100%;
+  background: #f5f4ef;
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: 0;
@@ -71,7 +67,7 @@ a {
   align-items: center;
   padding: 14px clamp(16px, 3vw, 42px);
   color: var(--white);
-  background: rgba(11, 10, 8, 0.9);
+  background: rgba(11, 10, 8, 0.92);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(18px);
 }
@@ -164,6 +160,349 @@ a {
   color: var(--ink);
   background: var(--lime);
   border-radius: 999px;
+}
+
+.storefront {
+  min-height: calc(100svh - 72px);
+  padding: clamp(12px, 2vw, 24px) clamp(16px, 4vw, 56px) clamp(24px, 4vw, 48px);
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(21, 19, 16, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, #f7f6f1 0%, #e9ebe5 100%);
+  background-size: 96px 100%, 100% 100%;
+}
+
+.storefront-topline {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+  color: rgba(21, 19, 16, 0.62);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.storefront-topline span:last-child {
+  text-align: right;
+}
+
+.storefront-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.95fr) minmax(330px, 1.25fr) minmax(270px, 0.8fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.drop-panel,
+.feature-product,
+.penalty-card,
+.drop-rail article {
+  border-radius: 8px;
+}
+
+.drop-panel {
+  display: grid;
+  align-content: space-between;
+  min-height: 430px;
+  padding: clamp(22px, 3vw, 34px);
+  color: var(--white);
+  background:
+    linear-gradient(145deg, rgba(37, 103, 255, 0.2), transparent 34%),
+    #0d0d0b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.drop-panel h1 {
+  max-width: 520px;
+  margin-bottom: 18px;
+  font-size: clamp(2.55rem, 4.3vw, 4.1rem);
+  line-height: 0.92;
+}
+
+.drop-panel p:not(.eyebrow) {
+  max-width: 460px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.drop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.drop-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+.drop-metrics div {
+  min-width: 0;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.drop-metrics span,
+.feature-product-footer span,
+.feature-price span {
+  display: block;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.drop-metrics strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.feature-product {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 430px;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 36%, rgba(183, 255, 43, 0.22), transparent 28%),
+    linear-gradient(135deg, #ffffff 0%, #dfe4de 100%);
+  border: 1px solid rgba(21, 19, 16, 0.12);
+  box-shadow: 0 24px 70px rgba(21, 19, 16, 0.12);
+}
+
+.product-marquee {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 14px 16px;
+  color: rgba(21, 19, 16, 0.62);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(21, 19, 16, 0.1);
+}
+
+.feature-stage {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  padding: clamp(14px, 3vw, 30px);
+}
+
+.feature-stage img {
+  width: min(318px, 86%);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 28px 40px rgba(21, 19, 16, 0.2));
+}
+
+.feature-product-footer {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  color: var(--white);
+  background: #0d0d0b;
+}
+
+.feature-product-footer strong {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+}
+
+.feature-price {
+  text-align: right;
+}
+
+.penalty-card {
+  display: grid;
+  align-content: space-between;
+  min-height: 430px;
+  padding: clamp(20px, 2.5vw, 28px);
+  color: var(--white);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 36%),
+    #111715;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.penalty-card .eyebrow {
+  color: var(--lime);
+}
+
+.penalty-card h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.8rem, 2.2vw, 2.45rem);
+  line-height: 0.95;
+}
+
+.penalty-card p {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.penalty-field {
+  position: relative;
+  display: grid;
+  min-height: 138px;
+  margin: 10px 0;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    #174f2d;
+  background-size: 38px 38px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+.goal-frame {
+  position: relative;
+  width: min(210px, 86%);
+  height: 82px;
+  border: 4px solid rgba(255, 255, 255, 0.84);
+  border-bottom: 0;
+}
+
+.goal-frame::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.keeper,
+.ball {
+  position: absolute;
+  left: 50%;
+  display: block;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  transition: transform 520ms cubic-bezier(0.2, 0.85, 0.2, 1);
+}
+
+.keeper {
+  bottom: 6px;
+  width: 56px;
+  height: 34px;
+  background:
+    linear-gradient(90deg, transparent 0 12px, var(--blue) 12px 44px, transparent 44px),
+    linear-gradient(180deg, var(--white) 0 10px, var(--blue) 10px);
+}
+
+.ball {
+  bottom: -74px;
+  width: 28px;
+  height: 28px;
+  background:
+    radial-gradient(circle at 50% 50%, #111 0 18%, transparent 19%),
+    radial-gradient(circle at 30% 30%, #fff 0 56%, #d9d9d9 57%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.penalty-mark {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  width: 46px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.74);
+  transform: translateX(-50%);
+}
+
+.penalty-field.goal-left .ball {
+  transform: translate(-105px, -126px) scale(0.72);
+}
+
+.penalty-field.goal-right .ball {
+  transform: translate(78px, -128px) scale(0.72);
+}
+
+.penalty-field.goal-left .keeper {
+  transform: translate(42px, -12px) rotate(10deg);
+}
+
+.penalty-field.goal-right .keeper {
+  transform: translate(-100px, -12px) rotate(-10deg);
+}
+
+.penalty-field.save .ball {
+  transform: translate(-2px, -92px) scale(0.8);
+}
+
+.penalty-field.save .keeper {
+  transform: translate(-50%, -40px) scale(1.18);
+}
+
+.shoot-button {
+  min-height: 48px;
+  color: var(--ink);
+  font-weight: 950;
+  background: var(--lime);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.penalty-result {
+  display: block;
+  min-height: 44px;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.35;
+}
+
+.drop-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.drop-rail article {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(21, 19, 16, 0.1);
+}
+
+.drop-rail img {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  background: #f0f0ec;
+  border-radius: 8px;
+}
+
+.drop-rail span {
+  color: var(--ink);
+  font-weight: 950;
 }
 
 .hero {
@@ -1038,6 +1377,28 @@ h1 {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.cart-coupon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  color: var(--lime);
+  background: rgba(183, 255, 43, 0.1);
+  border: 1px solid rgba(183, 255, 43, 0.22);
+  border-radius: 8px;
+}
+
+.cart-coupon[hidden] {
+  display: none;
+}
+
+.cart-coupon span {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
 .checkout-link.is-disabled,
 .primary-action.is-disabled {
   pointer-events: none;
@@ -1055,6 +1416,32 @@ h1 {
 
   .nav-links {
     display: none;
+  }
+
+  .storefront {
+    min-height: auto;
+  }
+
+  .storefront-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .drop-panel,
+  .feature-product,
+  .penalty-card {
+    min-height: auto;
+  }
+
+  .drop-panel h1 {
+    font-size: clamp(3rem, 10vw, 5.6rem);
+  }
+
+  .drop-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .drop-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .catalog-section,
@@ -1084,6 +1471,61 @@ h1 {
   .brand small,
   .cart-button span:not(:first-child) {
     display: none;
+  }
+
+  .storefront {
+    padding: 14px 14px 28px;
+  }
+
+  .storefront-topline {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .storefront-topline span:last-child {
+    text-align: left;
+  }
+
+  .drop-panel {
+    padding: 22px;
+  }
+
+  .drop-panel h1 {
+    font-size: clamp(2.75rem, 13vw, 4.15rem);
+    line-height: 0.9;
+  }
+
+  .drop-actions {
+    display: grid;
+  }
+
+  .drop-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-product-footer {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .feature-price {
+    text-align: left;
+  }
+
+  .product-marquee {
+    display: none;
+  }
+
+  .feature-stage {
+    padding: 24px;
+  }
+
+  .feature-stage img {
+    width: min(330px, 96%);
+  }
+
+  .drop-rail {
+    grid-template-columns: 1fr;
   }
 
   .hero {

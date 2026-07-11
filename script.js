@@ -129,6 +129,7 @@ const state = {
   size: "todos",
   search: "",
   selectedProductId: products[0].id,
+  coupon: false,
   cart: []
 };
 
@@ -150,6 +151,12 @@ const cartEmpty = document.querySelector("[data-cart-empty]");
 const cartCount = document.querySelector("[data-cart-count]");
 const cartTotal = document.querySelector("[data-cart-total]");
 const checkoutLink = document.querySelector("[data-checkout-link]");
+const cartCouponLine = document.querySelector("[data-coupon-line]");
+const couponStatus = document.querySelector("[data-coupon-status]");
+const featureAdd = document.querySelector("[data-feature-add]");
+const shootButton = document.querySelector("[data-shoot]");
+const penaltyField = document.querySelector(".penalty-field");
+const penaltyResult = document.querySelector("[data-penalty-result]");
 
 function formatPrice(value) {
   return new Intl.NumberFormat("pt-BR", {
@@ -290,14 +297,18 @@ function updateCartItem(productId, size, delta) {
 
 function renderCart() {
   const totalQuantity = state.cart.reduce((sum, item) => sum + item.qty, 0);
-  const totalValue = state.cart.reduce((sum, item) => {
+  const subtotalValue = state.cart.reduce((sum, item) => {
     const product = products.find((current) => current.id === item.id);
     return sum + (product ? product.price * item.qty : 0);
   }, 0);
+  const discountValue = state.coupon ? subtotalValue * 0.05 : 0;
+  const totalValue = subtotalValue - discountValue;
 
   cartCount.textContent = totalQuantity;
   cartTotal.textContent = formatPrice(totalValue);
   cartEmpty.hidden = state.cart.length > 0;
+  cartCouponLine.hidden = !(state.coupon && state.cart.length);
+  updateCouponStatus();
 
   cartItems.innerHTML = state.cart
     .map((item) => {
@@ -321,20 +332,30 @@ function renderCart() {
     })
     .join("");
 
-  const message = state.cart.length
-    ? `Olá! Quero fechar este pedido na WM FutWorld:%0A${state.cart
-        .map((item) => {
+  const messageLines = state.cart.length
+    ? [
+        "Olá! Quero fechar este pedido na WM FutWorld:",
+        ...state.cart.map((item) => {
           const product = products.find((current) => current.id === item.id);
           return product
             ? `- ${item.qty}x ${product.name} tamanho ${item.size} (${formatPrice(product.price)})`
             : "";
-        })
-        .join("%0A")}%0ATotal: ${formatPrice(totalValue)}`
-    : "Olá! Quero conhecer o catálogo da WM FutWorld.";
+        }),
+        state.coupon ? `Cupom desafio: -${formatPrice(discountValue)}` : "",
+        `Total: ${formatPrice(totalValue)}`
+      ].filter(Boolean)
+    : ["Olá! Quero conhecer o catálogo da WM FutWorld."];
+  const message = encodeURIComponent(messageLines.join("\n"));
 
   checkoutLink.href = whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${message}` : instagramUrl;
   checkoutLink.classList.toggle("is-disabled", !state.cart.length);
   checkoutLink.setAttribute("aria-disabled", String(!state.cart.length));
+}
+
+function updateCouponStatus() {
+  if (!couponStatus) return;
+
+  couponStatus.textContent = state.coupon ? "WMGOL -5%" : "bloqueado";
 }
 
 function openCart() {
@@ -397,6 +418,45 @@ spotlightAdd.addEventListener("click", () => {
   addToCart(product.id, product.sizes[0]);
 });
 
+featureAdd.addEventListener("click", () => {
+  addToCart(products[0].id, products[0].sizes[0]);
+});
+
+shootButton.addEventListener("click", () => {
+  const outcomes = [
+    {
+      className: "goal-left",
+      goal: true,
+      text: "Golaço no canto. Cupom WMGOL ativo: 5% no carrinho."
+    },
+    {
+      className: "goal-right",
+      goal: true,
+      text: "Bateu firme. Cupom WMGOL ativo: 5% no carrinho."
+    },
+    {
+      className: "save",
+      goal: false,
+      text: "Defesa do goleiro. Bate de novo para tentar liberar o cupom."
+    }
+  ];
+  const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+
+  shootButton.disabled = true;
+  penaltyField.className = "penalty-field";
+  penaltyResult.textContent = "Na corrida...";
+
+  window.setTimeout(() => {
+    penaltyField.classList.add(outcome.className);
+    if (outcome.goal) {
+      state.coupon = true;
+    }
+    penaltyResult.textContent = state.coupon && !outcome.goal ? "Defendeu, mas o cupom WMGOL continua ativo." : outcome.text;
+    renderCart();
+    shootButton.disabled = false;
+  }, 120);
+});
+
 document.querySelectorAll("[data-cart-toggle]").forEach((button) => {
   button.addEventListener("click", openCart);
 });
@@ -419,3 +479,4 @@ document.addEventListener("keydown", (event) => {
 renderProducts();
 renderSpotlight(products[0]);
 renderCart();
+updateCouponStatus();

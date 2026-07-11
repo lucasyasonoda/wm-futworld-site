@@ -22,10 +22,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Seções">
-        <a href="#catalogo">Catálogo</a>
+        <a href="#catalogo">Shop</a>
+        <a href="#drops">Drops</a>
+        <a href="#desafio">Desafio</a>
         <a href="#instagram">Instagram</a>
-        <a href="#diferenciais">Diferenciais</a>
-        <a href="#compra">Como comprar</a>
       </nav>
 
       <button class="cart-button" type="button" data-cart-toggle aria-label="Abrir carrinho">
@@ -36,62 +36,117 @@
     </header>
 
     <main>
-      <section class="hero" id="inicio">
-        <img
-          class="hero-image"
-          src="assets/hero-camisas.png"
-          alt="Loja moderna com camisas de futebol expostas em araras e bancada."
-        />
-        <div class="hero-overlay" aria-hidden="true"></div>
-
-        <div class="hero-content">
-          <p class="eyebrow">wm futworld | @wmfutworld01</p>
-          <h1>O Rei dos mantos acessíveis.</h1>
-          <p class="hero-copy">
-            Um site de venda para transformar o catálogo do Instagram da WM FutWorld em uma vitrine
-            online forte, rápida e feita para o torcedor encontrar a camisa certa sem complicação.
-          </p>
-
-          <div class="hero-actions">
-            <a class="primary-action" href="#catalogo">
-              <span aria-hidden="true">→</span>
-              Ver catálogo
-            </a>
-            <a class="secondary-action" href="https://www.instagram.com/wmfutworld01/" target="_blank" rel="noreferrer">Chamar no Instagram</a>
-          </div>
+      <section class="storefront" id="inicio">
+        <div class="storefront-topline">
+          <span>WM FutWorld / shop</span>
+          <span>Avenida São Paulo, 1411</span>
+          <span>@wmfutworld01</span>
         </div>
 
-        <aside class="hero-proof" aria-label="Referência da loja WM FutWorld">
-          <img
-            src="assets/loja-wm-futworld.jpg"
-            alt="Foto do perfil da WM FutWorld mostrando a fachada da loja."
-          />
-          <div>
-            <strong>@wmfutworld01</strong>
-            <span>Avenida São Paulo, 1411</span>
-          </div>
-        </aside>
+        <div class="storefront-layout">
+          <aside class="drop-panel" id="drops">
+            <p class="eyebrow">drop ativo</p>
+            <h1>Mantos de grife para torcida.</h1>
+            <p>
+              Curadoria visual, preço acessível e compra direta para quem quer camisa bonita sem
+              pagar preço de boutique.
+            </p>
 
-        <div class="match-board" aria-label="Resumo da loja">
-          <div>
-            <span>perfil oficial</span>
-            <strong>@wmfutworld01</strong>
-          </div>
-          <div>
-            <span>loja física</span>
-            <strong>Av. São Paulo, 1411</strong>
-          </div>
-          <div>
-            <span>catálogo</span>
-            <strong>online, loja e WhatsApp</strong>
-          </div>
+            <div class="drop-actions">
+              <a class="primary-action" href="#catalogo">
+                <span aria-hidden="true">→</span>
+                Comprar agora
+              </a>
+              <a class="secondary-action" href="https://www.instagram.com/wmfutworld01/" target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+            </div>
+
+            <div class="drop-metrics" aria-label="Resumo da WM FutWorld">
+              <div>
+                <span>perfil</span>
+                <strong>@wm</strong>
+              </div>
+              <div>
+                <span>linha</span>
+                <strong>jogo / retrô</strong>
+              </div>
+              <div>
+                <span>status</span>
+                <strong data-coupon-status>bloqueado</strong>
+              </div>
+            </div>
+          </aside>
+
+          <section class="feature-product" aria-label="Produto em destaque">
+            <div class="product-marquee" aria-hidden="true">
+              <span>wm futworld</span>
+              <span>pronta entrega</span>
+              <span>manto premium</span>
+            </div>
+            <div class="feature-stage">
+              <img src="assets/camisa-rubro.png" alt="Camisa rubro-negra em destaque." />
+            </div>
+            <div class="feature-product-footer">
+              <div>
+                <span>drop 01</span>
+                <strong>Manto Rubro WM</strong>
+              </div>
+              <div class="feature-price">
+                <span>a partir de</span>
+                <strong>R$ 79,90</strong>
+              </div>
+              <button class="primary-action" type="button" data-feature-add>
+                <span aria-hidden="true">+</span>
+                Carrinho
+              </button>
+            </div>
+          </section>
+
+          <aside class="penalty-card" id="desafio" aria-label="Desafio do pênalti">
+            <p class="eyebrow">desafio do pênalti</p>
+            <h2>Marcou, libera 5%.</h2>
+            <p>
+              Gol feito ativa o WMGOL no carrinho. Errou, bate de novo.
+            </p>
+
+            <div class="penalty-field" aria-hidden="true">
+              <div class="goal-frame">
+                <span class="keeper" data-keeper></span>
+                <span class="ball" data-ball></span>
+              </div>
+              <div class="penalty-mark"></div>
+            </div>
+
+            <button class="shoot-button" type="button" data-shoot> Bater pênalti </button>
+            <strong class="penalty-result" data-penalty-result>Escolha o canto e bata.</strong>
+          </aside>
+        </div>
+
+        <div class="drop-rail" aria-label="Drops em destaque">
+          <article>
+            <img src="assets/camisa-rubro.png" alt="Camisa rubro-negra." />
+            <span>Rubro WM</span>
+          </article>
+          <article>
+            <img src="assets/camisa-azul.png" alt="Camisa azul." />
+            <span>Azul FutWorld</span>
+          </article>
+          <article>
+            <img src="assets/camisa-verde.png" alt="Camisa verde." />
+            <span>Verde Torcida</span>
+          </article>
+          <article>
+            <img src="assets/camisa-branca.png" alt="Camisa branca." />
+            <span>Branca Retrô</span>
+          </article>
         </div>
       </section>
 
       <section class="shop-tools" aria-label="Ferramentas do catálogo">
         <div class="section-heading">
-          <p class="eyebrow">vitrine inteligente</p>
-          <h2>Do feed para uma compra mais fácil</h2>
+          <p class="eyebrow">shop wm</p>
+          <h2>Catálogo direto, sem cara de panfleto</h2>
         </div>
 
         <div class="tool-row">
@@ -119,38 +174,6 @@
               <option value="XG">XG</option>
             </select>
           </label>
-        </div>
-      </section>
-
-      <section class="instagram-proof" id="instagram">
-        <div class="instagram-copy">
-          <p class="eyebrow">referência real</p>
-          <h2>O Instagram já vende. O site organiza e valoriza.</h2>
-          <p>
-            A WM FutWorld já mostra os produtos no perfil, com fotos de camisas, endereço e contato.
-            O diferencial do site é transformar esse fluxo em catálogo filtrável, vitrine premium e
-            pedido mais direto.
-          </p>
-          <a class="secondary-action dark" href="https://www.instagram.com/wmfutworld01/" target="_blank" rel="noreferrer">
-            Abrir @wmfutworld01
-          </a>
-        </div>
-
-        <div class="social-frames" aria-label="Fotos do Instagram da WM FutWorld">
-          <figure class="phone-frame">
-            <img
-              src="assets/instagram-catalogo.jpg"
-              alt="Print do Instagram @wmfutworld01 mostrando a bio e grade de camisas de time."
-            />
-            <figcaption>Catálogo atual no Instagram</figcaption>
-          </figure>
-          <figure class="store-frame">
-            <img
-              src="assets/loja-wm-futworld.jpg"
-              alt="Foto do perfil da WM FutWorld com fachada da loja."
-            />
-            <figcaption>Fachada e identidade da loja</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -185,6 +208,37 @@
         </aside>
 
         <div class="catalog-grid" id="productGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="instagram-proof" id="instagram">
+        <div class="instagram-copy">
+          <p class="eyebrow">prova real</p>
+          <h2>O feed vira vitrine. A loja vira marca.</h2>
+          <p>
+            As fotos do perfil entram como contexto de confiança, mas o site assume o papel de
+            organizar coleção, preço, tamanho e pedido.
+          </p>
+          <a class="secondary-action dark" href="https://www.instagram.com/wmfutworld01/" target="_blank" rel="noreferrer">
+            Abrir @wmfutworld01
+          </a>
+        </div>
+
+        <div class="social-frames" aria-label="Fotos do Instagram da WM FutWorld">
+          <figure class="phone-frame">
+            <img
+              src="assets/instagram-catalogo.jpg"
+              alt="Print do Instagram @wmfutworld01 mostrando a bio e grade de camisas de time."
+            />
+            <figcaption>Catálogo atual no Instagram</figcaption>
+          </figure>
+          <figure class="store-frame">
+            <img
+              src="assets/loja-wm-futworld.jpg"
+              alt="Foto do perfil da WM FutWorld com fachada da loja."
+            />
+            <figcaption>Fachada e identidade da loja</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="differentials" id="diferenciais">
@@ -270,6 +324,10 @@
       </div>
 
       <div class="cart-footer">
+        <div class="cart-coupon" data-coupon-line hidden>
+          <span>Cupom desafio</span>
+          <strong>-5%</strong>
+        </div>
         <div class="cart-total">
           <span>Total</span>
           <strong data-cart-total>R$ 0,00</strong>

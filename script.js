@@ -418,9 +418,11 @@ spotlightAdd.addEventListener("click", () => {
   addToCart(product.id, product.sizes[0]);
 });
 
-featureAdd.addEventListener("click", () => {
-  addToCart(products[0].id, products[0].sizes[0]);
-});
+if (featureAdd) {
+  featureAdd.addEventListener("click", () => {
+    addToCart(products[0].id, products[0].sizes[0]);
+  });
+}
 
 shootButton.addEventListener("click", () => {
   const outcomes = [

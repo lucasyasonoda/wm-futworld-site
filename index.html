@@ -8,7 +8,6 @@
       name="description"
       content="WM FutWorld: camisas de time de qualidade, catálogo online, loja na Avenida São Paulo, 1411 e atendimento pelo Instagram."
     />
-    <link rel="preload" as="image" href="assets/hero-camisas.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -22,8 +21,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Seções">
-        <a href="#catalogo">Shop</a>
-        <a href="#drops">Drops</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#produto">Produto</a>
         <a href="#desafio">Desafio</a>
         <a href="#instagram">Instagram</a>
       </nav>
@@ -36,123 +35,17 @@
     </header>
 
     <main>
-      <section class="storefront" id="inicio">
-        <div class="storefront-topline">
-          <span>WM FutWorld / shop</span>
-          <span>Avenida São Paulo, 1411</span>
-          <span>@wmfutworld01</span>
-        </div>
+      <section class="commerce-app" id="catalogo" aria-label="Catálogo WM FutWorld">
+        <aside class="shop-sidebar" aria-label="Filtros do catálogo">
+          <div class="sidebar-head">
+            <span class="season-label">WM FutWorld</span>
+            <strong>Catálogo</strong>
+            <small>Avenida São Paulo, 1411</small>
+          </div>
 
-        <div class="storefront-layout">
-          <aside class="drop-panel" id="drops">
-            <p class="eyebrow">drop ativo</p>
-            <h1>Mantos de grife para torcida.</h1>
-            <p>
-              Curadoria visual, preço acessível e compra direta para quem quer camisa bonita sem
-              pagar preço de boutique.
-            </p>
-
-            <div class="drop-actions">
-              <a class="primary-action" href="#catalogo">
-                <span aria-hidden="true">→</span>
-                Comprar agora
-              </a>
-              <a class="secondary-action" href="https://www.instagram.com/wmfutworld01/" target="_blank" rel="noreferrer">
-                Instagram
-              </a>
-            </div>
-
-            <div class="drop-metrics" aria-label="Resumo da WM FutWorld">
-              <div>
-                <span>perfil</span>
-                <strong>@wm</strong>
-              </div>
-              <div>
-                <span>linha</span>
-                <strong>jogo / retrô</strong>
-              </div>
-              <div>
-                <span>status</span>
-                <strong data-coupon-status>bloqueado</strong>
-              </div>
-            </div>
-          </aside>
-
-          <section class="feature-product" aria-label="Produto em destaque">
-            <div class="product-marquee" aria-hidden="true">
-              <span>wm futworld</span>
-              <span>pronta entrega</span>
-              <span>manto premium</span>
-            </div>
-            <div class="feature-stage">
-              <img src="assets/camisa-rubro.png" alt="Camisa rubro-negra em destaque." />
-            </div>
-            <div class="feature-product-footer">
-              <div>
-                <span>drop 01</span>
-                <strong>Manto Rubro WM</strong>
-              </div>
-              <div class="feature-price">
-                <span>a partir de</span>
-                <strong>R$ 79,90</strong>
-              </div>
-              <button class="primary-action" type="button" data-feature-add>
-                <span aria-hidden="true">+</span>
-                Carrinho
-              </button>
-            </div>
-          </section>
-
-          <aside class="penalty-card" id="desafio" aria-label="Desafio do pênalti">
-            <p class="eyebrow">desafio do pênalti</p>
-            <h2>Marcou, libera 5%.</h2>
-            <p>
-              Gol feito ativa o WMGOL no carrinho. Errou, bate de novo.
-            </p>
-
-            <div class="penalty-field" aria-hidden="true">
-              <div class="goal-frame">
-                <span class="keeper" data-keeper></span>
-                <span class="ball" data-ball></span>
-              </div>
-              <div class="penalty-mark"></div>
-            </div>
-
-            <button class="shoot-button" type="button" data-shoot> Bater pênalti </button>
-            <strong class="penalty-result" data-penalty-result>Escolha o canto e bata.</strong>
-          </aside>
-        </div>
-
-        <div class="drop-rail" aria-label="Drops em destaque">
-          <article>
-            <img src="assets/camisa-rubro.png" alt="Camisa rubro-negra." />
-            <span>Rubro WM</span>
-          </article>
-          <article>
-            <img src="assets/camisa-azul.png" alt="Camisa azul." />
-            <span>Azul FutWorld</span>
-          </article>
-          <article>
-            <img src="assets/camisa-verde.png" alt="Camisa verde." />
-            <span>Verde Torcida</span>
-          </article>
-          <article>
-            <img src="assets/camisa-branca.png" alt="Camisa branca." />
-            <span>Branca Retrô</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="shop-tools" aria-label="Ferramentas do catálogo">
-        <div class="section-heading">
-          <p class="eyebrow">shop wm</p>
-          <h2>Catálogo direto, sem cara de panfleto</h2>
-        </div>
-
-        <div class="tool-row">
           <label class="search-field" for="searchInput">
             <span aria-hidden="true">⌕</span>
-            <input id="searchInput" type="search" placeholder="Buscar camisa, cor ou coleção" />
+            <input id="searchInput" type="search" placeholder="Buscar no estoque" />
           </label>
 
           <div class="filter-tabs" aria-label="Filtrar por categoria">
@@ -174,40 +67,79 @@
               <option value="XG">XG</option>
             </select>
           </label>
-        </div>
-      </section>
 
-      <section class="catalog-section" id="catalogo">
-        <aside class="spotlight" aria-label="Visualização rápida">
-          <div class="spotlight-stage">
-            <img id="spotlightImage" src="assets/camisa-rubro.png" alt="" />
-          </div>
-          <div class="spotlight-content">
-            <p class="eyebrow" id="spotlightCategory">linha jogo</p>
-            <h2 id="spotlightName">Rubro Classic</h2>
-            <p id="spotlightDescription">
-              Tecido leve, acabamento reforçado e caimento pensado para o dia de jogo.
-            </p>
-
-            <div class="quality-meter" aria-label="Indicadores de qualidade">
-              <span>Toque do tecido</span>
-              <strong id="fabricScore">96%</strong>
-              <i style="--score: 96%"></i>
-            </div>
-            <div class="quality-meter" aria-label="Indicadores de acabamento">
-              <span>Acabamento</span>
-              <strong id="finishScore">92%</strong>
-              <i style="--score: 92%"></i>
-            </div>
-
-            <button class="primary-action full" type="button" id="spotlightAdd">
-              <span aria-hidden="true">+</span>
-              Adicionar destaque
-            </button>
+          <div class="sidebar-card">
+            <span>cupom</span>
+            <strong data-coupon-status>bloqueado</strong>
+            <small>Marque no desafio para ativar o WMGOL.</small>
           </div>
         </aside>
 
-        <div class="catalog-grid" id="productGrid" aria-live="polite"></div>
+        <section class="shop-main" aria-label="Produtos disponíveis">
+          <div class="shop-board-head">
+            <div>
+              <p class="eyebrow">azul / preto / branco</p>
+              <h1>Estoque WM</h1>
+            </div>
+            <div class="shop-stats" aria-label="Resumo do catálogo">
+              <span>8 modelos</span>
+              <span>pronta entrega</span>
+              <span>@wmfutworld01</span>
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="productGrid" aria-live="polite"></div>
+        </section>
+
+        <aside class="shop-panel" aria-label="Produto selecionado e desafio">
+          <section class="spotlight" id="produto" aria-label="Visualização rápida">
+            <div class="spotlight-stage">
+              <img id="spotlightImage" src="assets/camisa-rubro.png" alt="" />
+            </div>
+            <div class="spotlight-content">
+              <p class="eyebrow" id="spotlightCategory">linha jogo</p>
+              <h2 id="spotlightName">Rubro Classic</h2>
+              <p id="spotlightDescription">
+                Tecido leve, acabamento reforçado e caimento pensado para o dia de jogo.
+              </p>
+
+              <div class="quality-meter" aria-label="Indicadores de qualidade">
+                <span>Toque do tecido</span>
+                <strong id="fabricScore">96%</strong>
+                <i style="--score: 96%"></i>
+              </div>
+              <div class="quality-meter" aria-label="Indicadores de acabamento">
+                <span>Acabamento</span>
+                <strong id="finishScore">92%</strong>
+                <i style="--score: 92%"></i>
+              </div>
+
+              <button class="primary-action full" type="button" id="spotlightAdd">
+                <span aria-hidden="true">+</span>
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </section>
+
+          <section class="penalty-card" id="desafio" aria-label="Desafio do pênalti">
+            <div>
+              <p class="eyebrow">desafio do pênalti</p>
+              <h2>Gol libera 5%.</h2>
+              <p>Marcou, ativa WMGOL. Errou, bate de novo.</p>
+            </div>
+
+            <div class="penalty-field" aria-hidden="true">
+              <div class="goal-frame">
+                <span class="keeper" data-keeper></span>
+                <span class="ball" data-ball></span>
+              </div>
+              <div class="penalty-mark"></div>
+            </div>
+
+            <button class="shoot-button" type="button" data-shoot>Bater pênalti</button>
+            <strong class="penalty-result" data-penalty-result>Escolha o canto e bata.</strong>
+          </section>
+        </aside>
       </section>
 
       <section class="instagram-proof" id="instagram">
@@ -239,70 +171,6 @@
             <figcaption>Fachada e identidade da loja</figcaption>
           </figure>
         </div>
-      </section>
-
-      <section class="differentials" id="diferenciais">
-        <div class="section-heading wide">
-          <p class="eyebrow">por que chama atenção</p>
-          <h2>Experiência pensada para vender camisa de time, não só listar produto</h2>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-tile">
-            <span class="feature-number">01</span>
-            <h3>Visualização grande</h3>
-            <p>
-              Cards com imagem dominante, zoom no hover e destaque lateral para o cliente comparar
-              textura, acabamento e estilo antes de comprar.
-            </p>
-          </article>
-          <article class="feature-tile">
-            <span class="feature-number">02</span>
-            <h3>Compra em poucos cliques</h3>
-            <p>
-              Tamanho, carrinho e resumo do pedido ficam no fluxo da tela para reduzir dúvida e
-              levar o torcedor direto para a finalização.
-            </p>
-          </article>
-          <article class="feature-tile">
-            <span class="feature-number">03</span>
-            <h3>Clima de esporte</h3>
-            <p>
-              Placar, campo, faixas de cor e linguagem de arquibancada criam uma identidade mais
-              marcante que um catálogo comum.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="buy-flow" id="compra">
-        <div class="flow-copy">
-          <p class="eyebrow">compra online</p>
-          <h2>Do Instagram para o pedido sem atrito</h2>
-          <p>
-            A estrutura já está pronta para virar uma loja real da WM FutWorld: basta conectar
-            pagamento, estoque e o WhatsApp oficial. Nesta versão, o carrinho monta o pedido para
-            apresentação.
-          </p>
-        </div>
-
-        <ol class="flow-steps">
-          <li>
-            <span>1</span>
-            <strong>Escolha a camisa</strong>
-            <small>Filtro por coleção, busca por cor e tamanho.</small>
-          </li>
-          <li>
-            <span>2</span>
-            <strong>Defina o tamanho</strong>
-            <small>Grade visível no card para compra rápida.</small>
-          </li>
-          <li>
-            <span>3</span>
-            <strong>Feche o pedido</strong>
-            <small>Carrinho gera resumo para checkout ou WhatsApp.</small>
-          </li>
-        </ol>
       </section>
     </main>
 

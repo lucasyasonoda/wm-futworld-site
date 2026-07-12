@@ -2,127 +2,147 @@ const whatsappNumber = "";
 const instagramUrl = "https://www.instagram.com/wmfutworld01/";
 
 const products = [
-  {
-    id: "rubro-classic",
-    name: "Manto Rubro WM",
-    category: "jogo",
-    label: "Linha jogo",
-    image: "assets/camisa-rubro.png",
-    price: 79.9,
-    oldPrice: 129.9,
-    badge: "mais pedido",
-    tags: ["dry fit", "leve", "pronta entrega"],
-    sizes: ["P", "M", "G", "GG"],
-    fabric: 96,
-    finish: 92,
-    description: "Listras rubro-negras com tecido leve, toque macio e acabamento reforçado."
-  },
-  {
-    id: "azul-central",
-    name: "Azul FutWorld",
-    category: "torcedor",
-    label: "Linha torcedor",
-    image: "assets/camisa-azul.png",
-    price: 89.9,
-    oldPrice: 139.9,
-    badge: "nova coleção",
-    tags: ["conforto", "dia a dia", "respirável"],
-    sizes: ["P", "M", "G", "GG", "XG"],
-    fabric: 91,
-    finish: 90,
-    description: "Azul forte com faixa central branca, ideal para usar no jogo e no dia a dia."
-  },
-  {
-    id: "verde-sash",
-    name: "Verde Torcida",
-    category: "retro",
-    label: "Linha retrô",
-    image: "assets/camisa-verde.png",
-    price: 99.9,
-    oldPrice: 149.9,
-    badge: "visual retrô",
-    tags: ["textura", "coleção", "acabamento premium"],
-    sizes: ["M", "G", "GG"],
-    fabric: 94,
-    finish: 95,
-    description: "Faixa diagonal verde e amarela com textura geométrica para visual mais clássico."
-  },
-  {
-    id: "branca-minimal",
-    name: "Branca Arquibancada",
-    category: "torcedor",
-    label: "Linha torcedor",
-    image: "assets/camisa-branca.png",
-    price: 84.9,
-    oldPrice: 124.9,
-    badge: "camisa limpa",
-    tags: ["versátil", "macia", "costura dupla"],
-    sizes: ["P", "M", "G", "GG"],
-    fabric: 89,
-    finish: 93,
-    description: "Modelo branco com frisos escuros e detalhe vermelho, fácil de combinar."
-  },
-  {
-    id: "rubro-infantil",
-    name: "Rubro Kids WM",
-    category: "infantil",
-    label: "Linha infantil",
-    image: "assets/camisa-rubro.png",
-    price: 69.9,
-    oldPrice: 109.9,
-    badge: "infantil",
-    tags: ["leve", "resistente", "conforto"],
-    sizes: ["P", "M", "G"],
-    fabric: 88,
-    finish: 89,
-    description: "Versão infantil com o mesmo visual marcante e tecido confortável."
-  },
-  {
-    id: "azul-pro",
-    name: "Azul Pro WM",
-    category: "jogo",
-    label: "Linha jogo",
-    image: "assets/camisa-azul.png",
-    price: 109.9,
-    oldPrice: 169.9,
-    badge: "tecido pro",
-    tags: ["performance", "secagem rápida", "leve"],
-    sizes: ["M", "G", "GG", "XG"],
-    fabric: 97,
-    finish: 94,
-    description: "Corte mais esportivo, tecido de secagem rápida e presença forte na vitrine."
-  },
-  {
-    id: "verde-torcida",
-    name: "Verde Popular",
-    category: "torcedor",
-    label: "Linha torcedor",
-    image: "assets/camisa-verde.png",
-    price: 79.9,
-    oldPrice: 119.9,
-    badge: "bom preço",
-    tags: ["oferta", "respiro", "conforto"],
-    sizes: ["P", "M", "G", "GG"],
-    fabric: 90,
-    finish: 87,
-    description: "Modelo de torcida com cores vivas, bom caimento e preço de entrada."
-  },
-  {
-    id: "branca-retro",
-    name: "Branca Retrô WM",
-    category: "retro",
-    label: "Linha retrô",
-    image: "assets/camisa-branca.png",
-    price: 94.9,
-    oldPrice: 139.9,
-    badge: "retrô clean",
-    tags: ["clássica", "colecionável", "macia"],
-    sizes: ["P", "M", "G"],
-    fabric: 92,
-    finish: 91,
-    description: "Camisa clara com acabamento clássico para quem prefere um manto discreto."
-  }
+  makeProduct("corinthians-2025", "Corinthians I 2025", "Corinthians", "Brasil", "torcedor", 99.9, "mais buscada", ["brasileirao", "preto e branco"], ["P", "M", "G", "GG"], "white", "black", "black", "pinstripe", "10"),
+  makeProduct("palmeiras-2025", "Palmeiras I 2025", "Palmeiras", "Brasil", "torcedor", 99.9, "verde classico", ["brasileirao", "torcida"], ["P", "M", "G", "GG"], "#0b6f3a", "white", "#d6b45f", "solid", "10"),
+  makeProduct("flamengo-2025", "Flamengo I 2025", "Flamengo", "Brasil", "torcedor", 99.9, "rubro-negra", ["brasileirao", "listrada"], ["P", "M", "G", "GG", "XG"], "#d71920", "#101010", "white", "horizontal", "10"),
+  makeProduct("atletico-mg-2025", "Atletico Mineiro I 2025", "Atletico MG", "Brasil", "torcedor", 94.9, "galo", ["brasileirao", "preto e branco"], ["P", "M", "G", "GG"], "white", "black", "#d6b45f", "vertical", "7"),
+  makeProduct("cruzeiro-2025", "Cruzeiro I 2025", "Cruzeiro", "Brasil", "torcedor", 94.9, "azul celeste", ["brasileirao", "azul"], ["P", "M", "G", "GG"], "#0b55c5", "white", "white", "solid", "10"),
+  makeProduct("gremio-2025", "Gremio I 2025", "Gremio", "Brasil", "torcedor", 94.9, "tricolor sul", ["brasileirao", "listrada"], ["P", "M", "G", "GG"], "#62b5e5", "black", "white", "vertical", "7"),
+  makeProduct("inter-2025", "Internacional I 2025", "Internacional", "Brasil", "torcedor", 94.9, "colorada", ["brasileirao", "vermelha"], ["P", "M", "G", "GG"], "#c8102e", "white", "white", "solid", "9"),
+  makeProduct("sao-paulo-2025", "Sao Paulo I 2025", "Sao Paulo", "Brasil", "torcedor", 99.9, "tricolor", ["brasileirao", "classica"], ["P", "M", "G", "GG"], "white", "#d71920", "black", "chest-band", "10"),
+  makeProduct("santos-2025", "Santos I 2025", "Santos", "Brasil", "torcedor", 89.9, "alvinegra", ["brasileirao", "clean"], ["P", "M", "G", "GG"], "white", "black", "black", "solid", "11"),
+  makeProduct("vasco-2025", "Vasco I 2025", "Vasco", "Brasil", "torcedor", 99.9, "faixa diagonal", ["brasileirao", "sash"], ["P", "M", "G", "GG"], "black", "white", "#d71920", "sash", "10"),
+  makeProduct("botafogo-2025", "Botafogo I 2025", "Botafogo", "Brasil", "torcedor", 94.9, "listrada", ["brasileirao", "preto e branco"], ["P", "M", "G", "GG"], "black", "white", "white", "vertical", "7"),
+  makeProduct("fluminense-2025", "Fluminense I 2025", "Fluminense", "Brasil", "torcedor", 99.9, "tricolor", ["brasileirao", "grena"], ["P", "M", "G", "GG"], "#7a263a", "#006b3f", "white", "vertical", "9"),
+
+  makeProduct("barcelona-2025", "Barcelona Home 2025", "Barcelona", "Europa", "jogo", 119.9, "europeu", ["laliga", "azul grena"], ["P", "M", "G", "GG"], "#004d98", "#a50044", "#edbb00", "vertical", "10"),
+  makeProduct("real-madrid-2025", "Real Madrid Home 2025", "Real Madrid", "Europa", "jogo", 119.9, "campea", ["laliga", "branca"], ["P", "M", "G", "GG", "XG"], "white", "#111111", "#d4af37", "solid", "9"),
+  makeProduct("liverpool-2025", "Liverpool Home 2025", "Liverpool", "Europa", "jogo", 109.9, "red", ["premier league", "vermelha"], ["P", "M", "G", "GG"], "#c8102e", "white", "#f5c542", "solid", "8"),
+  makeProduct("man-united-2025", "Manchester United Home 2025", "Manchester United", "Europa", "jogo", 109.9, "old trafford", ["premier league", "vermelha"], ["P", "M", "G", "GG"], "#da291c", "black", "white", "solid", "7"),
+  makeProduct("man-city-2025", "Manchester City Home 2025", "Manchester City", "Europa", "jogo", 109.9, "sky blue", ["premier league", "azul"], ["P", "M", "G", "GG"], "#6cabdd", "white", "#1c2c5b", "solid", "17"),
+  makeProduct("arsenal-2025", "Arsenal Home 2025", "Arsenal", "Europa", "jogo", 109.9, "londres", ["premier league", "vermelha"], ["P", "M", "G", "GG"], "#ef0107", "white", "#023474", "sleeves", "10"),
+  makeProduct("chelsea-2025", "Chelsea Home 2025", "Chelsea", "Europa", "jogo", 109.9, "blue", ["premier league", "azul"], ["P", "M", "G", "GG"], "#034694", "white", "#d1d5db", "solid", "20"),
+  makeProduct("bayern-2025", "Bayern Home 2025", "Bayern Munique", "Europa", "jogo", 109.9, "baviera", ["bundesliga", "vermelha"], ["P", "M", "G", "GG"], "#dc052d", "white", "#0066b2", "diagonal", "9"),
+  makeProduct("psg-2025", "PSG Home 2025", "Paris Saint-Germain", "Europa", "jogo", 109.9, "paris", ["ligue 1", "azul"], ["P", "M", "G", "GG"], "#004170", "#da291c", "white", "center-stripe", "10"),
+  makeProduct("juventus-2025", "Juventus Home 2025", "Juventus", "Europa", "jogo", 109.9, "bianconera", ["serie a", "preto e branco"], ["P", "M", "G", "GG"], "white", "black", "#f5c542", "vertical", "10"),
+  makeProduct("milan-2025", "Milan Home 2025", "Milan", "Europa", "jogo", 109.9, "rossonera", ["serie a", "listrada"], ["P", "M", "G", "GG"], "#fb090b", "black", "white", "vertical", "10"),
+  makeProduct("inter-milan-2025", "Inter de Milao Home 2025", "Inter de Milao", "Europa", "jogo", 109.9, "nerazzurra", ["serie a", "azul preta"], ["P", "M", "G", "GG"], "#0068a8", "black", "white", "vertical", "9"),
+  makeProduct("dortmund-2025", "Dortmund Home 2025", "Borussia Dortmund", "Europa", "jogo", 104.9, "amarela", ["bundesliga", "amarela"], ["P", "M", "G", "GG"], "#fde100", "black", "black", "solid", "11"),
+  makeProduct("ajax-2025", "Ajax Home 2025", "Ajax", "Europa", "jogo", 104.9, "amsterdam", ["eredivisie", "branca"], ["P", "M", "G", "GG"], "white", "#d2122e", "black", "center-stripe", "14"),
+
+  makeProduct("brasil-ronaldo-2002", "Brasil 2002 Ronaldo 9", "Brasil", "Selecoes", "retro", 129.9, "retro 2002", ["selecao", "ronaldo 9"], ["P", "M", "G", "GG"], "#ffdf00", "#009c3b", "#002776", "solid", "9"),
+  makeProduct("franca-zidane-2006", "Franca 2006 Zidane 10", "Franca", "Selecoes", "retro", 129.9, "zidane 10", ["selecao", "retro"], ["P", "M", "G", "GG"], "#1f4aa8", "white", "#ed2939", "solid", "10"),
+  makeProduct("portugal-cr7-2006", "Portugal Cristiano 7", "Portugal", "Selecoes", "retro", 124.9, "cr7", ["selecao", "retro"], ["P", "M", "G", "GG"], "#c8102e", "#006b3f", "#ffcc00", "half", "7"),
+  makeProduct("argentina-messi-10", "Argentina Messi 10", "Argentina", "Selecoes", "retro", 124.9, "messi 10", ["selecao", "listrada"], ["P", "M", "G", "GG"], "#74acdf", "white", "#f6b40e", "vertical", "10"),
+  makeProduct("holanda-1988", "Holanda Retro 1988", "Holanda", "Selecoes", "retro", 119.9, "laranja", ["selecao", "retro"], ["P", "M", "G", "GG"], "#f36c21", "white", "black", "geometric", "12"),
+  makeProduct("alemanha-1990", "Alemanha Retro 1990", "Alemanha", "Selecoes", "retro", 119.9, "classica", ["selecao", "retro"], ["P", "M", "G", "GG"], "white", "black", "#dd0000", "chevron", "10"),
+  makeProduct("italia-2006", "Italia 2006 10", "Italia", "Selecoes", "retro", 119.9, "azzurra", ["selecao", "retro"], ["P", "M", "G", "GG"], "#0066b3", "white", "#008c45", "solid", "10"),
+  makeProduct("inglaterra-2002", "Inglaterra Retro 2002", "Inglaterra", "Selecoes", "retro", 114.9, "white lions", ["selecao", "retro"], ["P", "M", "G", "GG"], "white", "#cf142b", "#00247d", "cross", "7"),
+  makeProduct("neymar-barcelona-2015", "Barcelona 2015 Neymar 11", "Barcelona", "Europa", "retro", 134.9, "neymar 11", ["barcelona", "retro"], ["P", "M", "G", "GG"], "#004d98", "#a50044", "#edbb00", "vertical", "11"),
+  makeProduct("cr7-united-2008", "United 2008 Cristiano 7", "Manchester United", "Europa", "retro", 134.9, "cristiano 7", ["united", "retro"], ["P", "M", "G", "GG"], "#da291c", "white", "black", "solid", "7")
 ];
+
+function makeProduct(id, name, team, collection, category, price, badge, tags, sizes, base, secondary, accent, pattern, number) {
+  const labelMap = {
+    jogo: "Linha jogo",
+    torcedor: "Linha torcedor",
+    retro: "Linha retro",
+    infantil: "Linha infantil"
+  };
+
+  return {
+    id,
+    name,
+    team,
+    collection,
+    category,
+    label: labelMap[category] || "Linha torcedor",
+    price,
+    oldPrice: price + 50,
+    badge,
+    tags: [collection.toLowerCase(), team.toLowerCase(), ...tags],
+    sizes,
+    fabric: category === "jogo" ? 96 : category === "retro" ? 92 : 90,
+    finish: category === "jogo" ? 94 : category === "retro" ? 91 : 89,
+    description: `${name} com visual inspirado nas cores historicas de ${team}. Mockup sem escudos oficiais, pronto para substituir por foto real do estoque.`,
+    kit: { base, secondary, accent, pattern, number }
+  };
+}
+
+function getProductImage(product) {
+  if (!product.kit) return product.image;
+
+  const svg = buildJerseySvg(product);
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function buildJerseySvg(product) {
+  const { base, secondary, accent, pattern, number } = product.kit;
+  const team = product.team.toUpperCase().slice(0, 16);
+  const name = product.name.toUpperCase().slice(0, 22);
+  const patternMarkup = getPatternMarkup(pattern, base, secondary, accent);
+
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" role="img" aria-label="${escapeSvg(product.name)}">
+      <defs>
+        <clipPath id="shirt">
+          <path d="M118 58 L166 32 C178 50 194 60 210 60 C226 60 242 50 254 32 L302 58 L370 116 L326 178 L300 158 L300 400 Q300 420 280 420 L140 420 Q120 420 120 400 L120 158 L94 178 L50 116 Z"/>
+        </clipPath>
+        <linearGradient id="cloth" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="rgba(255,255,255,.24)"/>
+          <stop offset=".45" stop-color="rgba(255,255,255,0)"/>
+          <stop offset="1" stop-color="rgba(0,0,0,.16)"/>
+        </linearGradient>
+        <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+          <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#05070d" flood-opacity=".18"/>
+        </filter>
+      </defs>
+      <rect width="420" height="460" rx="34" fill="#f7f9ff"/>
+      <g filter="url(#shadow)">
+        <path d="M118 58 L166 32 C178 50 194 60 210 60 C226 60 242 50 254 32 L302 58 L370 116 L326 178 L300 158 L300 400 Q300 420 280 420 L140 420 Q120 420 120 400 L120 158 L94 178 L50 116 Z" fill="${base}"/>
+        <g clip-path="url(#shirt)">${patternMarkup}</g>
+        <path d="M118 58 L166 32 C178 50 194 60 210 60 C226 60 242 50 254 32 L302 58 L370 116 L326 178 L300 158 L300 400 Q300 420 280 420 L140 420 Q120 420 120 400 L120 158 L94 178 L50 116 Z" fill="url(#cloth)"/>
+        <path d="M166 32 C178 50 194 60 210 60 C226 60 242 50 254 32" fill="none" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>
+        <path d="M122 160 L95 179" stroke="${accent}" stroke-width="7" stroke-linecap="round" opacity=".82"/>
+        <path d="M298 160 L325 179" stroke="${accent}" stroke-width="7" stroke-linecap="round" opacity=".82"/>
+        <text x="210" y="142" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="${accent}" opacity=".96">${escapeSvg(team)}</text>
+        <text x="210" y="252" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="104" font-weight="900" fill="${accent}" opacity=".92">${escapeSvg(number)}</text>
+        <text x="210" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="900" fill="${accent}" opacity=".9">${escapeSvg(name)}</text>
+      </g>
+    </svg>
+  `;
+}
+
+function getPatternMarkup(pattern, base, secondary, accent) {
+  const vertical = Array.from({ length: 8 }, (_, index) => `<rect x="${72 + index * 38}" y="0" width="20" height="460" fill="${index % 2 ? base : secondary}" opacity=".98"/>`).join("");
+  const horizontal = Array.from({ length: 7 }, (_, index) => `<rect x="0" y="${74 + index * 46}" width="420" height="24" fill="${index % 2 ? base : secondary}" opacity=".98"/>`).join("");
+
+  const patterns = {
+    solid: `<rect width="420" height="460" fill="${base}"/><path d="M110 178 H310" stroke="${secondary}" stroke-width="12" opacity=".34"/>`,
+    vertical,
+    horizontal,
+    pinstripe: `<rect width="420" height="460" fill="${base}"/>${Array.from({ length: 11 }, (_, index) => `<rect x="${58 + index * 30}" y="0" width="5" height="460" fill="${secondary}" opacity=".72"/>`).join("")}`,
+    sash: `<rect width="420" height="460" fill="${base}"/><path d="M60 414 L360 62" stroke="${secondary}" stroke-width="42"/><path d="M78 414 L378 62" stroke="${accent}" stroke-width="8" opacity=".78"/>`,
+    "chest-band": `<rect width="420" height="460" fill="${base}"/><rect x="0" y="150" width="420" height="40" fill="${secondary}"/><rect x="0" y="190" width="420" height="20" fill="${accent}"/>`,
+    "center-stripe": `<rect width="420" height="460" fill="${base}"/><rect x="174" y="0" width="72" height="460" fill="${secondary}"/><rect x="194" y="0" width="32" height="460" fill="${accent}" opacity=".88"/>`,
+    sleeves: `<rect width="420" height="460" fill="${base}"/><rect x="0" y="0" width="120" height="210" fill="${secondary}"/><rect x="300" y="0" width="120" height="210" fill="${secondary}"/>`,
+    diagonal: `<rect width="420" height="460" fill="${base}"/><path d="M0 125 L420 25" stroke="${secondary}" stroke-width="32" opacity=".85"/><path d="M0 168 L420 68" stroke="${accent}" stroke-width="12" opacity=".72"/>`,
+    half: `<rect width="210" height="460" fill="${base}"/><rect x="210" width="210" height="460" fill="${secondary}"/><rect x="202" width="16" height="460" fill="${accent}"/>`,
+    geometric: `<rect width="420" height="460" fill="${base}"/><path d="M40 110 L210 36 L380 110 L210 184 Z" fill="${secondary}" opacity=".32"/><path d="M40 250 L210 176 L380 250 L210 324 Z" fill="${accent}" opacity=".24"/>`,
+    chevron: `<rect width="420" height="460" fill="${base}"/><path d="M62 135 L210 214 L358 135" fill="none" stroke="${secondary}" stroke-width="28"/><path d="M72 176 L210 250 L348 176" fill="none" stroke="${accent}" stroke-width="18"/>`,
+    cross: `<rect width="420" height="460" fill="${base}"/><rect x="190" y="0" width="40" height="460" fill="${secondary}" opacity=".92"/><rect x="0" y="168" width="420" height="34" fill="${accent}" opacity=".9"/>`
+  };
+
+  return patterns[pattern] || patterns.solid;
+}
+
+function escapeSvg(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
 const state = {
   filter: "todos",
@@ -153,6 +173,7 @@ const cartTotal = document.querySelector("[data-cart-total]");
 const checkoutLink = document.querySelector("[data-checkout-link]");
 const cartCouponLine = document.querySelector("[data-coupon-line]");
 const couponStatus = document.querySelector("[data-coupon-status]");
+const productCount = document.querySelector("[data-product-count]");
 const featureAdd = document.querySelector("[data-feature-add]");
 const shootButton = document.querySelector("[data-shoot]");
 const penaltyField = document.querySelector(".penalty-field");
@@ -176,9 +197,10 @@ function getFilteredProducts() {
   const search = normalize(state.search.trim());
 
   return products.filter((product) => {
-    const matchesFilter = state.filter === "todos" || product.category === state.filter;
+    const matchesFilter =
+      state.filter === "todos" || product.category === state.filter || product.collection === state.filter;
     const matchesSize = state.size === "todos" || product.sizes.includes(state.size);
-    const searchable = normalize(`${product.name} ${product.label} ${product.tags.join(" ")}`);
+    const searchable = normalize(`${product.name} ${product.team} ${product.collection} ${product.label} ${product.tags.join(" ")}`);
     const matchesSearch = !search || searchable.includes(search);
 
     return matchesFilter && matchesSize && matchesSearch;
@@ -187,6 +209,9 @@ function getFilteredProducts() {
 
 function renderProducts() {
   const visibleProducts = getFilteredProducts();
+  if (productCount) {
+    productCount.textContent = `${visibleProducts.length} modelos`;
+  }
 
   if (!visibleProducts.length) {
     productGrid.innerHTML = `
@@ -223,7 +248,7 @@ function renderProducts() {
         <article class="product-card" data-product-id="${product.id}">
           <span class="product-badge">${product.badge}</span>
           <button class="product-visual details-button-reset" type="button" data-details aria-label="Ver detalhes de ${product.name}">
-            <img src="${product.image}" alt="Camisa ${product.name}" loading="lazy" />
+            <img src="${getProductImage(product)}" alt="Camisa ${product.name}" loading="lazy" />
           </button>
           <div class="product-info">
             <div class="product-title-row">
@@ -250,7 +275,7 @@ function renderProducts() {
 }
 
 function renderSpotlight(product) {
-  spotlightImage.src = product.image;
+  spotlightImage.src = getProductImage(product);
   spotlightImage.alt = `Camisa ${product.name}`;
   spotlightCategory.textContent = product.label;
   spotlightName.textContent = product.name;
@@ -317,7 +342,7 @@ function renderCart() {
 
       return `
         <article class="cart-item">
-          <img src="${product.image}" alt="Camisa ${product.name}" />
+          <img src="${getProductImage(product)}" alt="Camisa ${product.name}" />
           <div class="cart-item-info">
             <strong>${product.name}</strong>
             <span>Tamanho ${item.size} · ${formatPrice(product.price)}</span>

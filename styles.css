@@ -2010,3 +2010,323 @@ h1 {
   }
 }
 
+/* Nike-inspired commerce refactor: clean product listing, black/white base, blue action accent. */
+.site-header {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(5, 7, 13, 0.1);
+}
+
+.brand small,
+.nav-links a {
+  color: rgba(5, 7, 13, 0.62);
+}
+
+.nav-links {
+  border-color: rgba(5, 7, 13, 0.12);
+}
+
+.cart-button {
+  color: var(--ink);
+  background: #f5f5f5;
+  border-color: rgba(5, 7, 13, 0.12);
+}
+
+.commerce-app {
+  grid-template-columns: 238px minmax(0, 1fr) 315px;
+  gap: 26px;
+  padding: 28px clamp(18px, 4vw, 54px) 44px;
+  background: #ffffff;
+  background-image: none;
+}
+
+.shop-sidebar {
+  top: 96px;
+  height: calc(100svh - 124px);
+  padding: 0;
+  color: var(--ink);
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+}
+
+.sidebar-head {
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(5, 7, 13, 0.12);
+}
+
+.season-label,
+.sidebar-card span,
+.shop-stats span {
+  color: rgba(5, 7, 13, 0.54);
+}
+
+.sidebar-head strong {
+  font-size: 2.65rem;
+  letter-spacing: 0;
+}
+
+.sidebar-head small,
+.sidebar-card small {
+  color: rgba(5, 7, 13, 0.58);
+}
+
+.shop-sidebar .search-field,
+.shop-sidebar .select-field {
+  min-height: 50px;
+  color: var(--ink);
+  background: #f5f5f5;
+  border: 0;
+  border-radius: 8px;
+}
+
+.shop-sidebar .search-field input,
+.shop-sidebar .select-field select {
+  color: var(--ink);
+}
+
+.shop-sidebar .search-field input::placeholder,
+.shop-sidebar .select-field span {
+  color: rgba(5, 7, 13, 0.5);
+}
+
+.shop-sidebar .filter-tabs {
+  gap: 0;
+  border-top: 1px solid rgba(5, 7, 13, 0.12);
+}
+
+.filter-chip {
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: 0;
+  color: var(--ink);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(5, 7, 13, 0.12);
+  border-radius: 0;
+}
+
+.filter-chip:hover,
+.filter-chip.is-active {
+  color: var(--blue);
+  background: transparent;
+  border-color: rgba(5, 7, 13, 0.12);
+}
+
+.sidebar-card {
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(5, 7, 13, 0.12);
+  border-radius: 0;
+}
+
+.sidebar-card strong {
+  color: var(--ink);
+}
+
+.shop-main {
+  padding: 0;
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.shop-board-head {
+  margin-bottom: 22px;
+  padding-bottom: 22px;
+}
+
+.shop-board-head h1 {
+  font-size: clamp(3.2rem, 7vw, 6.4rem);
+  line-height: 0.86;
+}
+
+.shop-stats span {
+  color: var(--ink);
+  background: #f5f5f5;
+  border: 0;
+  border-radius: 999px;
+}
+
+.commerce-app .catalog-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 14px;
+}
+
+.commerce-app .product-card {
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.commerce-app .product-visual {
+  min-height: 320px;
+  background: #f5f5f5;
+  border-radius: 0;
+}
+
+.commerce-app .product-visual img {
+  width: min(300px, 96%);
+}
+
+.commerce-app .product-info {
+  gap: 10px;
+  padding: 14px 0 0;
+}
+
+.commerce-app .product-title-row h3 {
+  font-size: 1.05rem;
+}
+
+.commerce-app .product-title-row small,
+.commerce-app .price del {
+  color: rgba(5, 7, 13, 0.52);
+}
+
+.commerce-app .product-tags span {
+  color: rgba(5, 7, 13, 0.68);
+  background: #f5f5f5;
+}
+
+.product-badge {
+  background: var(--ink);
+}
+
+.size-option {
+  background: #f5f5f5;
+}
+
+.product-actions {
+  grid-template-columns: 1fr auto;
+}
+
+.details-button {
+  border-color: rgba(5, 7, 13, 0.12);
+}
+
+.shop-panel {
+  top: 96px;
+  height: calc(100svh - 124px);
+}
+
+.shop-panel > .spotlight {
+  color: var(--ink);
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+}
+
+.shop-panel .spotlight-stage {
+  min-height: 280px;
+  max-height: none;
+  background: #f5f5f5;
+}
+
+.shop-panel .spotlight-stage img {
+  width: min(245px, 88%);
+}
+
+.shop-panel .spotlight-content {
+  padding: 18px 0 0;
+  border-top: 0;
+}
+
+.shop-panel .spotlight-content p:not(.eyebrow),
+.quality-meter {
+  color: rgba(5, 7, 13, 0.62);
+}
+
+.quality-meter i {
+  background: #eeeeee;
+}
+
+.shop-panel > .penalty-card {
+  color: var(--white);
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+}
+
+.penalty-card .eyebrow {
+  color: #ffffff;
+}
+
+.penalty-field {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    #155cff;
+}
+
+.instagram-proof {
+  background: #05070d;
+}
+
+@media (max-width: 1050px) {
+  .commerce-app {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .shop-panel {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.75fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .commerce-app {
+    grid-template-columns: 1fr;
+    padding: 18px 14px 36px;
+  }
+
+  .shop-sidebar,
+  .shop-panel {
+    height: auto;
+  }
+
+  .sidebar-head strong {
+    font-size: 1.8rem;
+  }
+
+  .shop-sidebar .filter-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    border-top: 0;
+  }
+
+  .filter-chip {
+    justify-content: center;
+    padding: 0 12px;
+    background: #f5f5f5;
+    border: 0;
+    border-radius: 999px;
+  }
+
+  .filter-chip.is-active {
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  .shop-board-head h1 {
+    font-size: clamp(3.2rem, 17vw, 4.6rem);
+  }
+
+  .commerce-app .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 10px;
+  }
+
+  .commerce-app .product-visual {
+    min-height: 210px;
+  }
+
+  .commerce-app .product-visual img {
+    width: min(190px, 96%);
+  }
+}
+
